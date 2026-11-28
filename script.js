@@ -107,7 +107,10 @@ const modsData = {
                 const count = selectedCounts[mod.id] || 0;
                 if (count > 0) {
                     const summedVal = mod.baseVal * count;
-                    const finalText = mod.template.replace('{val}', summedVal);
+                    let finalText = mod.template.replace('{val}', summedVal);
+                    if (!mod.template.includes('{val}') && count > 1) {
+                        finalText += ` (x${count})`;
+                    }
                     totalCost += mod.cost * count;
 
                     const item = document.createElement('div');
@@ -129,6 +132,23 @@ const modsData = {
                 }
             });
         }
+
+        costDisplay.innerHTML = totalCost > 0
+            ? 'Total: ' + totalCost + ' <img src="img/ChaosOrb.png" class="currency-icon" alt="chaos">'
+            : '';
+
+        // Обновление значка цены на Атласе
+        const atlasBadge = document.getElementById('atlasCostBadge');
+        const atlasValue = document.getElementById('atlasCostValue');
+
+        if (totalCost > 0) {
+            atlasBadge.style.display = 'flex';
+            atlasValue.textContent = totalCost;
+        } else {
+            atlasBadge.style.display = 'none';
+        }
+    }
+
 
         costDisplay.innerHTML = totalCost > 0
             ? 'Total: ' + totalCost + ' <img src="img/ChaosOrb.png" class="currency-icon" alt="chaos">'
