@@ -32,7 +32,7 @@ const modsData = {
         { id: 'box_2', template: "Strongboxes in your Maps have {val}% increased chance to be an Arcanist's Strongbox", baseVal: 100, cost: 3, size: 1, max: 3, tough: 8 },
         { id: 'box_3', template: "Strongboxes in your Maps have {val}% increased chance to be a Diviner's Strongbox", baseVal: 100, cost: 3, size: 1, max: 3, tough: 8 },
         { id: 'box_4', template: "Strongboxes in your Maps have {val}% increased chance to be a Gemcutter's Strongbox", baseVal: 100, cost: 3, size: 1, max: 3, tough: 8 },
-        { id: 'box_5', template: "Strongboxes in your Maps have {val}% increased chance to be a Cartographer's Strongbox", baseVal: 100, cost: 32, size: 1, max: 3, tough: 8 },
+        { id: 'box_5', template: "Strongboxes in your Maps have {val}% increased chance to be a Cartographer's Strongbox", baseVal: 100, cost: 3, size: 1, max: 3, tough: 8 },
         { id: 'box_6', template: "Currency Items from Strongboxes in your Maps are Duplicated", cost: 5, size: 2, max: 1, tough: 15 },
         { id: 'box_7', template: "Divination Cards from Strongboxes in your Maps are Duplicated", cost: 5, size: 2, max: 1, tough: 15 },
         { id: 'box_8', template: "Gems contained in Strongboxes in your Maps are Duplicated", cost: 5, size: 2, max: 1, tough: 15 },
