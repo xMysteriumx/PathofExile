@@ -389,3 +389,42 @@
     color: #ffffff;
     text-shadow: 1px 1px 2px #000;
 }
+
+/* 1. Кастомные тёмные скроллбары в стиле PoE */
+.mods-panel::-webkit-scrollbar,
+.active-mods-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.mods-panel::-webkit-scrollbar-track,
+.active-mods-list::-webkit-scrollbar-track {
+    background: #0d0b09;
+    border-radius: 3px;
+}
+
+.mods-panel::-webkit-scrollbar-thumb,
+.active-mods-list::-webkit-scrollbar-thumb {
+    background: #4a3b2c;
+    border-radius: 3px;
+}
+
+.mods-panel::-webkit-scrollbar-thumb:hover,
+.active-mods-list::-webkit-scrollbar-thumb:hover {
+    background: #7a6346;
+}
+
+/* 2. Делаем строки и карточки чуть компактнее, чтобы всё влезало без прокрутки */
+.mods-table td {
+    padding: 10px 8px;
+}
+
+.active-mods-list {
+    gap: 8px;
+    padding-right: 6px; /* Небольшой отступ от скроллбара */
+}
+
+.active-mod-item {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
