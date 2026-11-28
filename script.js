@@ -5,9 +5,14 @@
     // id: уникальный ключ, template: текст с {val}, baseVal: базовое число, cost: цена, size: сферки, max: макс. лимит
 const modsData = {
     harbinger: [
-        { id: 'harb_1', template: "Your maps have {val} additional Harbingers", baseVal: 3, cost: 2, size: 1, max: 3, tough: 12 },
-        { id: 'harb_2', template: "Harbingers in your map have {val}% increased Cooldown Recovery Rate", baseVal: 50, cost: 4, size: 2, max: 2, tough: 12 },
-        { id: 'harb_3', template: "Harbingers in your map are replaced by {val} powerful Harbinger Bosses", baseVal: 1, cost: 8, size: 3, max: 1, tough: 12 }
+        { id: 'harb_1', template: "Your maps have {val} additional Harbingers", baseVal: 3, cost: 2, size: 1, max: 5, tough: 5 },
+        { id: 'harb_2', template: "Harbingers in your Maps have {val}% chance to be replaced by a powerful Harbinger boss", baseVal: 35, cost: 4, size: 2, max: 3, tough: 8 },
+        { id: 'harb_3', template: "Harbingers in your Maps have {val}% chance to drop an additional Stack of Currency Shards", baseVal: 50, cost: 2, size: 1, max: 2, tough: 5 },
+        { id: 'harb_4', template: "Currency Shards dropped by Harbingers in your Maps can drop as Currency Items instead", cost: 3, size: 2, max: 1, tough: 10 },
+        { id: 'harb_5', template: "Dropped shards are rolled an additional time keeping the rarest outcome", cost: 3, size: 1, max: 1, tough: 10 },
+        { id: 'harb_6', template: "Harbingers in your Maps have {val}% increased Cooldown Recovery Rate", baseVal: 25, cost: 3, size: 1, max: 4, tough: 15 },
+        { id: 'harb_7', template: "Harbingers spawn Empowered Obelisks, which drop Currency Shards when defeated", cost: 3, size: 1, max: 1, tough: 5 },
+        { id: 'harb_8', template: "Currency Shards dropped by Harbingers are duplicated", cost: 8, size: 3, max: 1, tough: 20 }
     ],
     harvest: [
         { id: 'harv_1', template: "Area contains The Sacred Grove ({val} additional Harvest plots)", baseVal: 1, cost: 3, size: 1, max: 3, tough: 12 },
