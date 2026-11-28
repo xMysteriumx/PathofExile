@@ -310,6 +310,62 @@
     color: #fff;
 }
 
+/* Общий нижний футер на всю ширину окна */
+.window-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #3d3124;
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+/* Левая часть футера: полоска Toughness */
+.toughness-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 68%; /* Выровнено под ширину таблицы модов */
+    padding-right: 25px;
+}
+
+.toughness-label {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #d48c46;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.toughness-bar-bg {
+    flex: 1;
+    height: 12px;
+    background: #090705;
+    border: 1px solid #4a3b2c;
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.9);
+    overflow: hidden;
+}
+
+.toughness-bar-fill {
+    height: 100%;
+    width: 0%;
+    /* Градиент от янтарного к огненно-красному */
+    background: linear-gradient(90deg, #b85d19 0%, #e02828 100%);
+    box-shadow: 0 0 10px rgba(224, 40, 40, 0.6);
+    transition: width 0.3s ease;
+}
+
+/* Правая часть футера: Итого и Сброс */
+.footer-actions {
+    width: 30%;
+    padding-left: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
     </style>
 </head>
 <body>
@@ -351,17 +407,28 @@
                         <tbody id="modsTableBody"></tbody>
                     </table>
                 </div>
-                
+
                 <!-- Правая часть: итоговый список -->
                 <div class="summary-panel">
-                  <div class="active-mods-list" id="activeModsList"></div>
-                  <div class="summary-footer">
-                   <span id="totalCostDisplay" style="font-weight: bold; color: #fff;"></span>
-                   <button class="reset-btn" id="resetModsBtn">Сбросить</button>
-    </div>
-</div>
-
+                    <div class="active-mods-list" id="activeModsList"></div>
+                </div>
             </div>
+
+            <!-- НОВЫЙ ОБЩИЙ ФУТЕР: слева Toughness, справа Итого и Сброс -->
+            <div class="window-footer">
+                <div class="toughness-section">
+                    <span class="toughness-label">Toughness</span>
+                    <div class="toughness-bar-bg">
+                        <div class="toughness-bar-fill" id="toughnessFill"></div>
+                    </div>
+                </div>
+
+                <div class="footer-actions">
+                    <span id="totalCostDisplay" style="font-weight: bold; color: #fff;"></span>
+                    <button class="reset-btn" id="resetModsBtn">Сбросить</button>
+                </div>
+            </div>
+
         </div>
     </div>
 
@@ -373,19 +440,19 @@
     // id: уникальный ключ, template: текст с {val}, baseVal: базовое число, cost: цена, size: сферки, max: макс. лимит
 const modsData = {
     harbinger: [
-        { id: 'harb_1', template: "Your maps have {val} additional Harbingers", baseVal: 3, cost: 2, size: 1, max: 3 },
-        { id: 'harb_2', template: "Harbingers in your map have {val}% increased Cooldown Recovery Rate", baseVal: 50, cost: 4, size: 2, max: 2 },
-        { id: 'harb_3', template: "Harbingers in your map are replaced by {val} powerful Harbinger Bosses", baseVal: 1, cost: 8, size: 3, max: 1 }
+        { id: 'harb_1', template: "Your maps have {val} additional Harbingers", baseVal: 3, cost: 2, size: 1, max: 3, tough: 12 },
+        { id: 'harb_2', template: "Harbingers in your map have {val}% increased Cooldown Recovery Rate", baseVal: 50, cost: 4, size: 2, max: 2, tough: 12 },
+        { id: 'harb_3', template: "Harbingers in your map are replaced by {val} powerful Harbinger Bosses", baseVal: 1, cost: 8, size: 3, max: 1, tough: 12 }
     ],
     harvest: [
-        { id: 'harv_1', template: "Area contains The Sacred Grove ({val} additional Harvest plots)", baseVal: 1, cost: 3, size: 1, max: 3 },
-        { id: 'harv_2', template: "Harvest Crops in your Maps have {val}% increased chance to contain Tier 3 Plants", baseVal: 40, cost: 6, size: 2, max: 2 },
-        { id: 'harv_3', template: "Harvest Monsters in your Maps drop {val}% duplicated Lifeforce", baseVal: 50, cost: 10, size: 3, max: 1 }
+        { id: 'harv_1', template: "Area contains The Sacred Grove ({val} additional Harvest plots)", baseVal: 1, cost: 3, size: 1, max: 3, tough: 12 },
+        { id: 'harv_2', template: "Harvest Crops in your Maps have {val}% increased chance to contain Tier 3 Plants", baseVal: 40, cost: 6, size: 2, max: 2, tough: 12 },
+        { id: 'harv_3', template: "Harvest Monsters in your Maps drop {val}% duplicated Lifeforce", baseVal: 50, cost: 10, size: 3, max: 1, tough: 12 }
     ],
     strongboxes: [
-        { id: 'box_1', template: "Area contains {val} additional Strongboxes", baseVal: 3, cost: 2, size: 1, max: 3 },
-        { id: 'box_2', template: "Strongboxes in your Maps are {val}% more likely to be Diviner's or Arcanist's", baseVal: 100, cost: 5, size: 2, max: 2 },
-        { id: 'box_3', template: "Strongboxes in your Maps are at least Rare and Corrupted ({val} extra items)", baseVal: 4, cost: 8, size: 3, max: 1 }
+        { id: 'box_1', template: "Area contains {val} additional Strongboxes", baseVal: 3, cost: 2, size: 1, max: 3, tough: 12 },
+        { id: 'box_2', template: "Strongboxes in your Maps are {val}% more likely to be Diviner's or Arcanist's", baseVal: 100, cost: 5, size: 2, max: 2, tough: 12 },
+        { id: 'box_3', template: "Strongboxes in your Maps are at least Rare and Corrupted ({val} extra items)", baseVal: 4, cost: 8, size: 3, max: 1, tough: 12 }
     ]
 };
 
@@ -498,11 +565,26 @@ const modsData = {
             : '';
     }
 
+        // Новая функция для расчета и отрисовки полоски Toughness
+    function renderToughness() {
+        let totalToughness = 0;
+        for (const league in modsData) {
+            modsData[league].forEach(mod => {
+                const count = selectedCounts[mod.id] || 0;
+                totalToughness += count * (mod.tough || 0);
+            });
+        }
+        // Ограничиваем максимум 100%, чтобы полоска не вылезала за рамку
+        const percent = Math.min(totalToughness, 100);
+        document.getElementById('toughnessFill').style.width = percent + '%';
+    }
+
     // Обновить все элементы интерфейса сразу
     function updateAll() {
         renderCapacity();
         renderMods();
         renderSummary();
+        renderToughness();
     }
 
     // Переключение вкладок лиг
