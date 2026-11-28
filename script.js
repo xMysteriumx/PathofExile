@@ -126,7 +126,7 @@ const modsData = {
         }
 
         costDisplay.innerHTML = totalCost > 0
-            ? 'Итого: ' + totalCost + ' <img src="img/ChaosOrb.png" class="currency-icon" alt="chaos">'
+            ? 'Total: ' + totalCost + ' <img src="img/ChaosOrb.png" class="currency-icon" alt="chaos">'
             : '';
     }
 
