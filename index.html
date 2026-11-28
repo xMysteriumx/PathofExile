@@ -411,7 +411,7 @@ const modsData = {
         container.innerHTML = '';
 
         for (let i = 0; i < totalCapacity; i++) {
-            const imgSrc = i < used ? 'img/size_orb_active.png' : 'img/size_orb.png';
+            const imgSrc = i < used ? 'img/orbempty.png' : 'img/orbfilled.png';
             container.innerHTML += '<img src="' + imgSrc + '" class="capacity-orb" alt="orb">';
         }
     }
@@ -434,7 +434,7 @@ const modsData = {
 
             let sizeIconsHtml = '';
             for (let i = 0; i < mod.size; i++) {
-                sizeIconsHtml += '<img src="img/size_orb.png" class="size-orb" alt="orb">';
+                sizeIconsHtml += '<img src="img/orbfilled.png" class="size-orb" alt="orb">';
             }
 
             const tr = document.createElement('tr');
@@ -442,7 +442,7 @@ const modsData = {
 
             tr.innerHTML =
                 '<td class="col-desc">' + descText + '</td>' +
-                '<td class="col-cost">' + mod.cost + ' <img src="img/chaos.png" class="currency-icon" alt="chaos"></td>' +
+                '<td class="col-cost">' + mod.cost + ' <img src="img/ChaosOrb.png" class="currency-icon" alt="chaos"></td>' +
                 '<td class="col-size">' + sizeIconsHtml + '</td>' +
                 '<td class="col-limit">' + count + '/' + mod.max + '</td>';
 
@@ -494,7 +494,7 @@ const modsData = {
         }
 
         costDisplay.innerHTML = totalCost > 0
-            ? 'Итого: ' + totalCost + ' <img src="img/chaos.png" class="currency-icon" alt="chaos">'
+            ? 'Итого: ' + totalCost + ' <img src="img/ChaosOrb.png" class="currency-icon" alt="chaos">'
             : '';
     }
 
