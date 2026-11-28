@@ -277,12 +277,12 @@
 
     <script>
         // ОБЩЕЕ КОЛИЧЕСТВО CAPACITY У ИГРОКА (поменяйте цифру на нужную)
-        const totalCapacity = 6;
+        const totalCapacity = 15;
 
         // Отрисовка сферок Capacity
         const capacityContainer = document.getElementById('capacityContainer');
         for (let i = 0; i < totalCapacity; i++) {
-            capacityContainer.innerHTML += '<img src="img/filledorb.png" class="capacity-orb" alt="capacity">';
+            capacityContainer.innerHTML += '<img src="img/orbfilled.png" class="capacity-orb" alt="capacity">';
         }
 
         // БАЗА ДАННЫХ МОДОВ
@@ -314,7 +314,7 @@
             list.forEach(mod => {
                 let sizeIconsHtml = '';
                 for (let i = 0; i < mod.size; i++) {
-                    sizeIconsHtml += '<img src="img/size_orb.png" class="size-orb" alt="orb">';
+                    sizeIconsHtml += '<img src="img/orbfilled.png" class="size-orb" alt="orb">';
                 }
 
                 const row = '<tr>' +
