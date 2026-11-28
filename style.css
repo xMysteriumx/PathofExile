@@ -152,8 +152,8 @@
 
         /* Левая часть с табличкой модов (расширили до 70%) */
         .mods-panel {
-            width: 70%;
-            padding-right: 25px;
+            width: 62%;
+            padding-right: 20px;
             overflow-y: auto;
             border-right: 1px solid #2e251b;
         }
@@ -240,8 +240,8 @@
 
 /* Правая панель с итоговыми модами */
 .summary-panel {
-    width: 30%;
-    padding-left: 25px;
+    width: 38%;
+    padding-left: 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -317,8 +317,8 @@
     display: flex;
     align-items: center;
     gap: 15px;
-    width: 68%; /* Выровнено под ширину таблицы модов */
-    padding-right: 25px;
+    width: 62%; /* Выровнено под ширину таблицы модов */
+    padding-right: 20px;
 }
 
 .toughness-label {
@@ -350,8 +350,8 @@
 
 /* Правая часть футера: Итого и Сброс */
 .footer-actions {
-    width: 30%;
-    padding-left: 25px;
+    width: 38%;
+    padding-left: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
