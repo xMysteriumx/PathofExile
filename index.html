@@ -224,6 +224,92 @@
             vertical-align: middle;
             margin-left: 5px;
         }
+
+        /* Курсор и подсветка строки мода */
+.mods-table tr {
+    cursor: pointer;
+    user-select: none;
+}
+
+.mods-table tr.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* 4. Колонка лимита (например: 1/3) */
+.col-limit {
+    width: 70px;
+    text-align: right;
+    font-weight: bold;
+    font-size: 14px;
+    color: #c8a265;
+    padding-left: 15px !important;
+}
+
+/* Правая панель с итоговыми модами */
+.summary-panel {
+    width: 30%;
+    padding-left: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.active-mods-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+}
+
+.active-mod-item {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #88b3ff; /* Синий цвет крафтовых модов в стиле PoE */
+    background: rgba(136, 179, 255, 0.06);
+    padding: 8px 12px;
+    border-left: 2px solid #88b3ff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.remove-mod-btn {
+    background: none;
+    border: none;
+    color: #a85555;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.remove-mod-btn:hover {
+    color: #ff6b6b;
+}
+
+.summary-footer {
+    border-top: 1px solid #3d3124;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reset-btn {
+    background: #2b1d16;
+    color: #d4b996;
+    border: 1px solid #5c4c38;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.reset-btn:hover {
+    background: #4a1515;
+    color: #fff;
+}
+
     </style>
 </head>
 <body>
@@ -265,85 +351,189 @@
                         <tbody id="modsTableBody"></tbody>
                     </table>
                 </div>
+                
+                <!-- Правая часть: итоговый список -->
+                <div class="summary-panel">
+                  <div class="active-mods-list" id="activeModsList"></div>
+                  <div class="summary-footer">
+                   <span id="totalCostDisplay" style="font-weight: bold; color: #fff;"></span>
+                   <button class="reset-btn" id="resetModsBtn">Сбросить</button>
+    </div>
+</div>
 
-                <!-- Правая часть -->
-                <div style="width: 30%; padding-left: 25px; color: #7a6a58; font-size: 13px;">
-                    Выберите модификатор из списка слева...
-                </div>
             </div>
         </div>
     </div>
 
-    <script>
-        // ОБЩЕЕ КОЛИЧЕСТВО CAPACITY У ИГРОКА (поменяйте цифру на нужную)
-        const totalCapacity = 15;
+<script>
+    const totalCapacity = 15; // Макс. сферок у игрока
+    let currentLeague = 'harbinger';
 
-        // Отрисовка сферок Capacity
-        const capacityContainer = document.getElementById('capacityContainer');
+    // БАЗА МОДОВ
+    // id: уникальный ключ, template: текст с {val}, baseVal: базовое число, cost: цена, size: сферки, max: макс. лимит
+const modsData = {
+    harbinger: [
+        { id: 'harb_1', template: "Your maps have {val} additional Harbingers", baseVal: 3, cost: 2, size: 1, max: 3 },
+        { id: 'harb_2', template: "Harbingers in your map have {val}% increased Cooldown Recovery Rate", baseVal: 50, cost: 4, size: 2, max: 2 },
+        { id: 'harb_3', template: "Harbingers in your map are replaced by {val} powerful Harbinger Bosses", baseVal: 1, cost: 8, size: 3, max: 1 }
+    ],
+    harvest: [
+        { id: 'harv_1', template: "Area contains The Sacred Grove ({val} additional Harvest plots)", baseVal: 1, cost: 3, size: 1, max: 3 },
+        { id: 'harv_2', template: "Harvest Crops in your Maps have {val}% increased chance to contain Tier 3 Plants", baseVal: 40, cost: 6, size: 2, max: 2 },
+        { id: 'harv_3', template: "Harvest Monsters in your Maps drop {val}% duplicated Lifeforce", baseVal: 50, cost: 10, size: 3, max: 1 }
+    ],
+    strongboxes: [
+        { id: 'box_1', template: "Area contains {val} additional Strongboxes", baseVal: 3, cost: 2, size: 1, max: 3 },
+        { id: 'box_2', template: "Strongboxes in your Maps are {val}% more likely to be Diviner's or Arcanist's", baseVal: 100, cost: 5, size: 2, max: 2 },
+        { id: 'box_3', template: "Strongboxes in your Maps are at least Rare and Corrupted ({val} extra items)", baseVal: 4, cost: 8, size: 3, max: 1 }
+    ]
+};
+
+    // Хранилище выбранных модов: { id_мода: количество_кликов }
+    let selectedCounts = {};
+
+    // Подсчет занятых сферок
+    function getUsedCapacity() {
+        let used = 0;
+        for (const league in modsData) {
+            modsData[league].forEach(mod => {
+                const count = selectedCounts[mod.id] || 0;
+                used += count * mod.size;
+            });
+        }
+        return used;
+    }
+
+    // 1. Отрисовка верхней шкалы сферок (меняет текстуру на size_orb_active.png)
+    function renderCapacity() {
+        const container = document.getElementById('capacityContainer');
+        const used = getUsedCapacity();
+        container.innerHTML = '';
+
         for (let i = 0; i < totalCapacity; i++) {
-            capacityContainer.innerHTML += '<img src="img/orbfilled.png" class="capacity-orb" alt="capacity">';
+            const imgSrc = i < used ? 'img/size_orb_active.png' : 'img/size_orb.png';
+            container.innerHTML += '<img src="' + imgSrc + '" class="capacity-orb" alt="orb">';
         }
+    }
 
-        // БАЗА ДАННЫХ МОДОВ
-        const modsData = {
-            harbinger: [
-                { desc: "You have 3 additional Harbingers in your map", cost: 2, size: 1 },
-                { desc: "Harbingers in your map have 50% increased Cooldown Recovery Rate", cost: 4, size: 2 },
-                { desc: "Harbingers in your map are replaced by powerful Harbinger Bosses", cost: 8, size: 3 }
-            ],
-            breach: [
-                { desc: "Area contains 2 additional Breaches", cost: 2, size: 1 },
-                { desc: "Breaches in Area open and close 30% slower", cost: 5, size: 2 },
-                { desc: "Breaches in Area have 100% increased Monster density", cost: 10, size: 3 }
-            ],
-            legion: [
-                { desc: "Area contains an additional Legion Encounter", cost: 3, size: 1 },
-                { desc: "Legion Encounters in Area contain 2 additional War Hoards", cost: 6, size: 2 },
-                { desc: "Legion Sergeants in Area have additional Rewards", cost: 12, size: 3 }
-            ]
-        };
-
+    // 2. Отрисовка таблицы слева
+    function renderMods() {
         const tableBody = document.getElementById('modsTableBody');
-        const leagueBtns = document.querySelectorAll('.league-btn');
+        const list = modsData[currentLeague] || [];
+        const freeCapacity = totalCapacity - getUsedCapacity();
+        tableBody.innerHTML = '';
 
-        function renderMods(leagueKey) {
-            const list = modsData[leagueKey] || [];
-            tableBody.innerHTML = '';
+        list.forEach(mod => {
+            const count = selectedCounts[mod.id] || 0;
+            const isMaxed = count >= mod.max;
+            const noSpace = mod.size > freeCapacity;
+            const isDisabled = isMaxed || noSpace;
 
-            list.forEach(mod => {
-                let sizeIconsHtml = '';
-                for (let i = 0; i < mod.size; i++) {
-                    sizeIconsHtml += '<img src="img/orbempty.png" class="size-orb" alt="orb">';
+            // Формируем текст для левой таблицы с базовым значением
+            const descText = mod.template.replace('{val}', mod.baseVal);
+
+            let sizeIconsHtml = '';
+            for (let i = 0; i < mod.size; i++) {
+                sizeIconsHtml += '<img src="img/size_orb.png" class="size-orb" alt="orb">';
+            }
+
+            const tr = document.createElement('tr');
+            if (isDisabled) tr.classList.add('disabled');
+
+            tr.innerHTML =
+                '<td class="col-desc">' + descText + '</td>' +
+                '<td class="col-cost">' + mod.cost + ' <img src="img/chaos.png" class="currency-icon" alt="chaos"></td>' +
+                '<td class="col-size">' + sizeIconsHtml + '</td>' +
+                '<td class="col-limit">' + count + '/' + mod.max + '</td>';
+
+            // Клик по строке мода
+            tr.addEventListener('click', () => {
+                if (!isDisabled) {
+                    selectedCounts[mod.id] = count + 1;
+                    updateAll();
                 }
+            });
 
-                const row = '<tr>' +
-                    '<td class="col-desc">' + mod.desc + '</td>' +
-                    '<td class="col-cost">' + mod.cost + ' <img src="img/ChaosOrb.png" class="currency-icon" alt="chaos"></td>' +
-                    '<td class="col-size">' + sizeIconsHtml + '</td>' +
-                '</tr>';
-                
-                tableBody.innerHTML += row;
+            tableBody.appendChild(tr);
+        });
+    }
+
+    // 3. Отрисовка правой колонки с суммированными значениями
+    function renderSummary() {
+        const listContainer = document.getElementById('activeModsList');
+        const costDisplay = document.getElementById('totalCostDisplay');
+        listContainer.innerHTML = '';
+        let totalCost = 0;
+
+        for (const league in modsData) {
+            modsData[league].forEach(mod => {
+                const count = selectedCounts[mod.id] || 0;
+                if (count > 0) {
+                    const summedVal = mod.baseVal * count;
+                    const finalText = mod.template.replace('{val}', summedVal);
+                    totalCost += mod.cost * count;
+
+                    const item = document.createElement('div');
+                    item.className = 'active-mod-item';
+                    item.innerHTML = '<span>' + finalText + '</span>';
+
+                    // Кнопка минус 1 уровень по клику на крестик справа от мода
+                    const removeBtn = document.createElement('button');
+                    removeBtn.className = 'remove-mod-btn';
+                    removeBtn.innerHTML = '&minus;';
+                    removeBtn.title = 'Убрать 1';
+                    removeBtn.addEventListener('click', () => {
+                        selectedCounts[mod.id]--;
+                        updateAll();
+                    });
+
+                    item.appendChild(removeBtn);
+                    listContainer.appendChild(item);
+                }
             });
         }
 
-        leagueBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                leagueBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                renderMods(btn.getAttribute('data-league'));
-            });
+        costDisplay.innerHTML = totalCost > 0
+            ? 'Итого: ' + totalCost + ' <img src="img/chaos.png" class="currency-icon" alt="chaos">'
+            : '';
+    }
+
+    // Обновить все элементы интерфейса сразу
+    function updateAll() {
+        renderCapacity();
+        renderMods();
+        renderSummary();
+    }
+
+    // Переключение вкладок лиг
+    const leagueBtns = document.querySelectorAll('.league-btn');
+    leagueBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            leagueBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentLeague = btn.getAttribute('data-league');
+            renderMods();
         });
+    });
 
-        renderMods('harbinger');
+    // Кнопка полного сброса
+    document.getElementById('resetModsBtn').addEventListener('click', () => {
+        selectedCounts = {};
+        updateAll();
+    });
 
-        const openBtn = document.getElementById('openMods');
-        const closeBtn = document.getElementById('closeMods');
-        const modal = document.getElementById('modsModal');
+    // Первый запуск при загрузке
+    updateAll();
 
-        openBtn.addEventListener('click', () => modal.classList.add('active'));
-        closeBtn.addEventListener('click', () => modal.classList.remove('active'));
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) modal.classList.remove('active');
-        });
-    </script>
+    // Открытие и закрытие модального окна
+    const openBtn = document.getElementById('openMods');
+    const closeBtn = document.getElementById('closeMods');
+    const modal = document.getElementById('modsModal');
+
+    openBtn.addEventListener('click', () => modal.classList.add('active'));
+    closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('active');
+    });
+</script>
 
