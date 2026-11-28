@@ -6,7 +6,7 @@
 const modsData = {
     harbinger: [
         { id: 'harb_1', template: "Your maps have {val} additional Harbingers", baseVal: 3, cost: 2, size: 1, max: 5, tough: 5 },
-        { id: 'harb_2', template: "Harbingers in your Maps have {val}% chance to be replaced by a powerful Harbinger boss", baseVal: 35, cost: 4, size: 2, max: 3, tough: 8 },
+        { id: 'harb_2', template: "Harbingers in your Maps have {val}% chance to be replaced by a powerful Harbinger boss", baseVal: 50, cost: 6, size: 2, max: 2, tough: 12 },
         { id: 'harb_3', template: "Harbingers in your Maps have {val}% chance to drop an additional Stack of Currency Shards", baseVal: 50, cost: 2, size: 1, max: 2, tough: 5 },
         { id: 'harb_4', template: "Currency Shards dropped by Harbingers in your Maps can drop as Currency Items instead", cost: 3, size: 2, max: 1, tough: 10 },
         { id: 'harb_5', template: "Dropped shards are rolled an additional time keeping the rarest outcome", cost: 3, size: 1, max: 1, tough: 10 },
@@ -15,9 +15,17 @@ const modsData = {
         { id: 'harb_8', template: "Currency Shards dropped by Harbingers are duplicated", cost: 8, size: 3, max: 1, tough: 20 }
     ],
     harvest: [
-        { id: 'harv_1', template: "Area contains The Sacred Grove ({val} additional Harvest plots)", baseVal: 1, cost: 3, size: 1, max: 3, tough: 12 },
-        { id: 'harv_2', template: "Harvest Crops in your Maps have {val}% increased chance to contain Tier 3 Plants", baseVal: 40, cost: 6, size: 2, max: 2, tough: 12 },
-        { id: 'harv_3', template: "Harvest Monsters in your Maps drop {val}% duplicated Lifeforce", baseVal: 50, cost: 10, size: 3, max: 1, tough: 12 }
+        { id: 'harv_1', template: "Lifeforce dropped by Harvest Monsters in your Maps has {val}% chance to be Duplicated", baseVal: 50, cost: 5, size: 2, max: 3, tough: 12 },
+        { id: 'harv_2', template: "Harvest Monsters in your Maps drop {val}% increased Quantity of Lifeforce", baseVal: 25, cost: 3, size: 1, max: 4, tough: 8 },
+        { id: 'harv_3', template: "Plants Harvested in your Maps have {val}% chance to spawn duplicated Monsters", baseVal: 6, cost: 2, size: 1, max: 5, tough: 8 },
+        { id: 'harv_4', template: "Harvested Plants in your Maps have {val}% chance to spawn an additional Monster", baseVal: 15, cost: 2, size: 1, max: 5, tough: 8 },
+        { id: 'harv_5', template: "Harvest Crops in your Maps have {val}% increased chance to contain a Tier 4 Plant", baseVal: 40, cost: 8, size: 1, max: 3, tough: 12 },
+        { id: 'harv_6', template: "Harvests in your Maps have {val}% chance for the unchosen Crop to not wilt", baseVal: 10, cost: 6, size: 2, max: 3, tough: 15 },
+        { id: 'harv_7', template: "Harvest Crops in your Maps have {val}% increased chance to contain Tier 3 Plants", baseVal: 40, cost: 4, size: 1, max: 5, tough: 8 },
+        { id: 'harv_8', template: "The Sacred Grove in your Maps has {val}% chance to contain an additional Harvest", baseVal: 50, cost: 3, size: 1, max: 2, tough: 10 },
+        { id: 'harv_9', template: "Harvest Crops in your Maps have {val}% reduced chance to grow Yellow Plants", baseVal: 30, cost: 1, size: 1, max: 5, tough: 5 },
+        { id: 'harv_10', template: "Harvest Crops in your Maps have {val}% reduced chance to grow Blue Plants", baseVal: 30, cost: 1, size: 1, max: 5, tough: 5 },
+        { id: 'harv_11', template: "Harvest Crops in your Maps have {val}% reduced chance to grow Purple Plants", baseVal: 30, cost: 1, size: 1, max: 5, tough: 5 }
     ],
     strongboxes: [
         { id: 'box_1', template: "Area contains {val} additional Strongboxes", baseVal: 3, cost: 2, size: 1, max: 3, tough: 12 },
