@@ -1,8 +1,6 @@
-    const totalCapacity = 15; // Макс. сферок у игрока
+    const totalCapacity = 15;
     let currentLeague = 'harbinger';
 
-    // БАЗА МОДОВ
-    // id: уникальный ключ, template: текст с {val}, baseVal: базовое число, cost: цена, size: сферки, max: макс. лимит
 const modsData = {
     harbinger: [
         { id: 'harb_1', template: "Your maps have {val} additional Harbingers", baseVal: 3, cost: 2, size: 1, max: 5, tough: 5 },
@@ -47,10 +45,8 @@ const modsData = {
     ]
 };
 
-    // Хранилище выбранных модов: { id_мода: количество_кликов }
     let selectedCounts = {};
 
-    // Подсчет занятых сферок
     function getUsedCapacity() {
         let used = 0;
         for (const league in modsData) {
@@ -62,7 +58,6 @@ const modsData = {
         return used;
     }
 
-    // 1. Отрисовка верхней шкалы сферок (меняет текстуру на size_orb_active.png)
     function renderCapacity() {
         const container = document.getElementById('capacityContainer');
         const used = getUsedCapacity();
@@ -74,7 +69,6 @@ const modsData = {
         }
     }
 
-    // 2. Отрисовка таблицы слева
     function renderMods() {
         const tableBody = document.getElementById('modsTableBody');
         const list = modsData[currentLeague] || [];
@@ -87,7 +81,6 @@ const modsData = {
             const noSpace = mod.size > freeCapacity;
             const isDisabled = isMaxed || noSpace;
 
-            // Формируем текст для левой таблицы с базовым значением
             const descText = mod.template.replace('{val}', mod.baseVal);
 
             let sizeIconsHtml = '';
@@ -104,7 +97,6 @@ const modsData = {
                 '<td class="col-size">' + sizeIconsHtml + '</td>' +
                 '<td class="col-limit">' + count + '/' + mod.max + '</td>';
 
-            // Клик по строке мода
             tr.addEventListener('click', () => {
                 if (!isDisabled) {
                     selectedCounts[mod.id] = count + 1;
@@ -116,7 +108,6 @@ const modsData = {
         });
     }
 
-    // 3. Отрисовка правой колонки с суммированными значениями
     function renderSummary() {
         const listContainer = document.getElementById('activeModsList');
         const costDisplay = document.getElementById('totalCostDisplay');
@@ -138,7 +129,6 @@ const modsData = {
                     item.className = 'active-mod-item';
                     item.innerHTML = '<span>' + finalText + '</span>';
 
-                    // Кнопка минус 1 уровень по клику на крестик справа от мода
                     const removeBtn = document.createElement('button');
                     removeBtn.className = 'remove-mod-btn';
                     removeBtn.innerHTML = '&minus;';
@@ -158,7 +148,6 @@ const modsData = {
             ? 'Total: ' + totalCost + ' <img src="img/ChaosOrb.png" class="currency-icon" alt="chaos">'
             : '';
 
-        // Обновление значка цены на Атласе
         const atlasBadge = document.getElementById('atlasCostBadge');
         const atlasValue = document.getElementById('atlasCostValue');
 
@@ -171,21 +160,25 @@ const modsData = {
     }
 
 
-        // Новая функция для расчета и отрисовки полоски Toughness
     function renderToughness() {
-        let totalToughness = 0;
+        let baseToughness = 0;
         for (const league in modsData) {
             modsData[league].forEach(mod => {
                 const count = selectedCounts[mod.id] || 0;
-                totalToughness += count * (mod.tough || 0);
+                baseToughness += count * (mod.tough || 0);
             });
         }
-        // Ограничиваем максимум 100%, чтобы полоска не вылезала за рамку
-        const percent = Math.min(totalToughness, 100);
+
+        const used = getUsedCapacity();
+        
+        const juiceMultiplier = 1 + (used * 0.2);
+
+        const finalToughness = baseToughness * juiceMultiplier;
+        const percent = Math.min(finalToughness, 100);
+        
         document.getElementById('toughnessFill').style.width = percent + '%';
     }
 
-    // Обновить все элементы интерфейса сразу
     function updateAll() {
         renderCapacity();
         renderMods();
@@ -193,7 +186,6 @@ const modsData = {
         renderToughness();
     }
 
-    // Переключение вкладок лиг
     const leagueBtns = document.querySelectorAll('.league-btn');
     leagueBtns.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -204,16 +196,13 @@ const modsData = {
         });
     });
 
-    // Кнопка полного сброса
     document.getElementById('resetModsBtn').addEventListener('click', () => {
         selectedCounts = {};
         updateAll();
     });
 
-    // Первый запуск при загрузке
     updateAll();
 
-    // Открытие и закрытие модального окна
     const openBtn = document.getElementById('openMods');
     const closeBtn = document.getElementById('closeMods');
     const modal = document.getElementById('modsModal');
