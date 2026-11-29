@@ -171,7 +171,7 @@ const modsData = {
 
         const used = getUsedCapacity();
         
-        const finalToughness = (baseToughness * 0.6) + (used * 2.5);
+        const finalToughness = (baseToughness * 1.0) + (used * 4.0);
         
         const percent = Math.min(finalToughness, 100);
         document.getElementById('toughnessFill').style.width = percent + '%';
