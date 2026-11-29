@@ -92,7 +92,7 @@ const modsData = {
 
             let sizeIconsHtml = '';
             for (let i = 0; i < mod.size; i++) {
-                sizeIconsHtml += '<img src="img/orbfilled.png" class="size-orb" alt="orb">';
+                sizeIconsHtml += '<img src="img/orbempty.png" class="size-orb" alt="orb">';
             }
 
             const tr = document.createElement('tr');
