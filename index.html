@@ -9,21 +9,17 @@
 </head>
 <body>
 
-    <!-- Кнопка на Атласе -->
     <div class="mods-hotspot" id="openMods"></div>
 
-            <!-- Индикатор стоимости в хаосах справа от кнопок ACTIVATE / MODS -->
 <div class="atlas-cost-badge" id="atlasCostBadge" style="display: none;">
     <img src="img/ChaosOrb.png" alt="Chaos Orb">
     <span id="atlasCostValue">0</span>
 </div>
 
-    <!-- Оверлей -->
     <div class="modal-overlay" id="modsModal">
         <div class="poe-window">
             <button class="close-btn" id="closeMods">&times;</button>
 
-            <!-- 3 кнопки сверху -->
             <div class="league-tabs">
                 <button class="league-btn active" data-league="harbinger" title="Harbingers">
                     <img src="img/harb.png" alt="Harbinger">
@@ -36,30 +32,24 @@
                 </button>
             </div>
 
-            <!-- Панель общего количества Capacity -->
             <div class="capacity-bar">
                 <span class="capacity-label">Capacity:</span>
                 <div class="capacity-orbs" id="capacityContainer">
-                    <!-- Сферки генерируются через JS ниже (сейчас стоит 6 штук) -->
                 </div>
             </div>
 
-            <!-- Содержимое окна -->
             <div class="overlay-body">
-                <!-- Левая часть: таблица модов -->
                 <div class="mods-panel">
                     <table class="mods-table">
                         <tbody id="modsTableBody"></tbody>
                     </table>
                 </div>
 
-                <!-- Правая часть: итоговый список -->
                 <div class="summary-panel">
                     <div class="active-mods-list" id="activeModsList"></div>
                 </div>
             </div>
 
-            <!-- НОВЫЙ ОБЩИЙ ФУТЕР: слева Toughness, справа Итого и Сброс -->
             <div class="window-footer">
                 <div class="toughness-section">
                     <span class="toughness-label">Toughness</span>
