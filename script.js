@@ -171,13 +171,12 @@ const modsData = {
 
         const used = getUsedCapacity();
         
-        const juiceMultiplier = used * 0.05);
-
-        const finalToughness = baseToughness * juiceMultiplier;
-        const percent = Math.min(finalToughness, 100);
+        const finalToughness = (baseToughness * 0.5) + (used * 1.5);
         
+        const percent = Math.min(finalToughness, 100);
         document.getElementById('toughnessFill').style.width = percent + '%';
     }
+
 
     function updateAll() {
         renderCapacity();
