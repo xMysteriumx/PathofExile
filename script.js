@@ -171,7 +171,7 @@ const modsData = {
 
         const used = getUsedCapacity();
         
-        const juiceMultiplier = 0.5 + (used * 0.1);
+        const juiceMultiplier = used * 0.05);
 
         const finalToughness = baseToughness * juiceMultiplier;
         const percent = Math.min(finalToughness, 100);
