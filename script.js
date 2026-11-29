@@ -15,7 +15,7 @@ const modsData = {
         { id: 'harb_8', template: "Currency Shards dropped by Harbingers are duplicated", cost: 8, size: 3, max: 1, tough: 20 }
     ],
     harvest: [
-        { id: 'harv_1', template: "Lifeforce dropped by Harvest Monsters in your Maps has {val}% chance to be Duplicated", baseVal: 50, cost: 5, size: 2, max: 3, tough: 12 },
+        { id: 'harv_1', template: "Lifeforce dropped by Harvest Monsters in your Maps has {val}% chance to be Duplicated", baseVal: 50, cost: 5, size: 2, max: 2, tough: 12 },
         { id: 'harv_2', template: "Harvest Monsters in your Maps drop {val}% increased Quantity of Lifeforce", baseVal: 25, cost: 3, size: 1, max: 4, tough: 8 },
         { id: 'harv_3', template: "Plants Harvested in your Maps have {val}% chance to spawn duplicated Monsters", baseVal: 6, cost: 2, size: 1, max: 5, tough: 8 },
         { id: 'harv_4', template: "Harvested Plants in your Maps have {val}% chance to spawn an additional Monster", baseVal: 15, cost: 2, size: 1, max: 5, tough: 8 },
