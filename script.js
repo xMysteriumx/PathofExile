@@ -21,9 +21,9 @@ const modsData = {
         { id: 'harv_6', template: "Harvests in your Maps have {val}% chance for the unchosen Crop to not wilt", baseVal: 10, cost: 6, size: 2, max: 3, tough: 8 },
         { id: 'harv_7', template: "Harvest Crops in your Maps have {val}% increased chance to contain Tier 3 Plants", baseVal: 40, cost: 4, size: 1, max: 5, tough: 4 },
         { id: 'harv_8', template: "The Sacred Grove in your Maps has {val}% chance to contain an additional Harvest", baseVal: 50, cost: 3, size: 1, max: 2, tough: 5 },
-        { id: 'harv_9', template: "Harvest Crops in your Maps have {val}% reduced chance to grow Yellow Plants", baseVal: 30, cost: 2, size: 0, max: 5, tough: 2 },
-        { id: 'harv_10', template: "Harvest Crops in your Maps have {val}% reduced chance to grow Blue Plants", baseVal: 30, cost: 2, size: 0, max: 5, tough: 2 },
-        { id: 'harv_11', template: "Harvest Crops in your Maps have {val}% reduced chance to grow Purple Plants", baseVal: 30, cost: 2, size: 0, max: 5, tough: 2 }
+        { id: 'harv_9', template: "Harvest Crops in your Maps have {val}% reduced chance to grow Yellow Plants", baseVal: 30, cost: 2, size: 0, max: 3, tough: 2 },
+        { id: 'harv_10', template: "Harvest Crops in your Maps have {val}% reduced chance to grow Blue Plants", baseVal: 30, cost: 2, size: 0, max: 3, tough: 2 },
+        { id: 'harv_11', template: "Harvest Crops in your Maps have {val}% reduced chance to grow Purple Plants", baseVal: 30, cost: 2, size: 0, max: 3, tough: 2 }
     ],
     strongboxes: [
         { id: 'box_1', template: "Area contains {val} additional Strongboxes", baseVal: 3, cost: 2, size: 1, max: 5, tough: 2 },
