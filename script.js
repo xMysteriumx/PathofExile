@@ -21,9 +21,9 @@ const modsData = {
         { id: 'harv_6', template: "Harvests in your Maps have {val}% chance for the unchosen Crop to not wilt", baseVal: 10, cost: 6, size: 2, max: 3, tough: 8 },
         { id: 'harv_7', template: "Harvest Crops in your Maps have {val}% increased chance to contain Tier 3 Plants", baseVal: 40, cost: 4, size: 1, max: 5, tough: 4 },
         { id: 'harv_8', template: "The Sacred Grove in your Maps has {val}% chance to contain an additional Harvest", baseVal: 50, cost: 3, size: 1, max: 2, tough: 5 },
-        { id: 'harv_9', template: "Harvest Crops in your Maps have {val}% reduced chance to grow Yellow Plants", baseVal: 30, cost: 1, size: 1, max: 5, tough: 2 },
-        { id: 'harv_10', template: "Harvest Crops in your Maps have {val}% reduced chance to grow Blue Plants", baseVal: 30, cost: 1, size: 1, max: 5, tough: 2 },
-        { id: 'harv_11', template: "Harvest Crops in your Maps have {val}% reduced chance to grow Purple Plants", baseVal: 30, cost: 1, size: 1, max: 5, tough: 2 }
+        { id: 'harv_9', template: "Harvest Crops in your Maps have {val}% reduced chance to grow Yellow Plants", baseVal: 30, cost: 0, size: 1, max: 5, tough: 2 },
+        { id: 'harv_10', template: "Harvest Crops in your Maps have {val}% reduced chance to grow Blue Plants", baseVal: 30, cost: 0, size: 1, max: 5, tough: 2 },
+        { id: 'harv_11', template: "Harvest Crops in your Maps have {val}% reduced chance to grow Purple Plants", baseVal: 30, cost: 0, size: 1, max: 5, tough: 2 }
     ],
     strongboxes: [
         { id: 'box_1', template: "Area contains {val} additional Strongboxes", baseVal: 3, cost: 2, size: 1, max: 5, tough: 2 },
@@ -37,11 +37,10 @@ const modsData = {
         { id: 'box_9', template: "Maps from Strongboxes in your Maps are Duplicated", cost: 5, size: 2, max: 1, tough: 8 },
         { id: 'box_10', template: "{val}% increased Quantity of Items contained in Strongboxes in your Maps", baseVal: 20, cost: 4, size: 1, max: 3, tough: 5 },
         { id: 'box_11', template: "Strongboxes opened in your Maps have {val}% chance to be openable again", baseVal: 10, cost: 5, size: 1, max: 3, tough: 8 },
-        { id: 'box_12', template: "Strongboxes in your Maps are at least Rare, Strongboxes in your Maps are Corrupted", cost: 3, size: 1, max: 1, tough: 4 },
-        { id: 'box_13', template: "Strongboxes in your Maps have {val}% chance to be guarded by an additional Pack of Monsters", baseVal: 50, cost: 2, size: 1, max: 2, tough: 6 },
-        { id: 'box_14', template: "Strongboxes more likely to be rarer varieties", cost: 7, size: 2, max: 1, tough: 5 },
-        { id: 'box_15', template: "Many additional Strongboxes; area inhabitants lie in ambush", cost: 50, size: 3, max: 1, tough: 25 },
-        { id: 'box_16', template: "{val}% increased effect of explicit Strongbox modifiers", baseVal: 75, cost: 4, size: 1, max: 3, tough: 3 }
+        { id: 'box_12', template: "Strongboxes in your Maps have {val}% chance to be guarded by an additional Pack of Monsters", baseVal: 50, cost: 2, size: 1, max: 2, tough: 6 },
+        { id: 'box_13', template: "Strongboxes more likely to be rarer varieties", cost: 7, size: 2, max: 1, tough: 5 },
+        { id: 'box_14', template: "Many additional Strongboxes; area inhabitants lie in ambush", cost: 50, size: 3, max: 1, tough: 25 },
+        { id: 'box_15', template: "{val}% increased effect of explicit Strongbox modifiers", baseVal: 75, cost: 4, size: 1, max: 3, tough: 3 }
     ]
 };
 
